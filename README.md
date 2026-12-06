@@ -73,19 +73,51 @@ Evaluate ≥ 1 of TransMorph-diff / -bspl / -Bayes against standard TransMorph u
 | Pretrained weights | TransMorph (0.8 GB) + Bayes / diff / bspl | TransMorph (0.8 GB), TransMorph-Large (1.69 GB) |
 | Data download | Google Drive (1.44 GB) — link in IXI page | Google Drive (1.3 GB) — link in OASIS page |
 
-Published reference numbers (from the official pages; compare your results against these):
+### Published reference numbers
 
-| Dataset | Model | Dice | Other |
+Two sources exist and they **do not fully agree**: the paper (MedIA 2022, Tables 3 and 5) and the official repo pages (updated later, e.g. on 09/07/2022 the label warping was changed from nearest-neighbour to bilinear/trilinear). Report both and discuss the gap in Task 4.
+
+**IXI, atlas-to-patient, 30 labels, test set (115 subjects)** — Dice, % of voxels with |J| ≤ 0
+
+| Model | Paper Table 3 Dice | Repo page Dice | % \|J\|≤0 (paper = repo) |
 |---|---|---|---|
-| IXI (30 labels) | TransMorph | 0.753 ± 0.123 | % \|J\|≤0 = 1.579 ± 0.328 |
-| IXI | TransMorph-Bayes | 0.754 ± 0.124 | 1.560 ± 0.333 |
-| IXI | TransMorph-bspl | 0.761 ± 0.122 | < 0.0001 |
-| IXI | TransMorph-diff | 0.594 ± 0.163 | < 0.0001 |
-| OASIS val | TransMorph | 0.8575 ± 0.0145 | SDlogJ 0.1253, HD95 1.4594 |
-| OASIS val | TransMorph-Large | 0.8623 ± 0.0144 | SDlogJ 0.1276, HD95 1.4315 |
-| OASIS test | TransMorph | 0.8162 ± 0.1541 | SDlogJ 0.1242 ± 0.0136, HD95 1.6920 ± 1.7587 |
+| TransMorph | 0.754 ± 0.124 | 0.753 ± 0.123 | 1.579 ± 0.328 |
+| TransMorph-Bayes | 0.753 ± 0.123 | 0.754 ± 0.124 | 1.560 ± 0.333 |
+| TransMorph-bspl | 0.761 ± 0.122 | 0.761 ± 0.122 | < 0.0001 |
+| TransMorph-diff | 0.594 ± 0.163 | 0.594 ± 0.163 | < 0.0001 |
 
-Note: the OASIS validation/test numbers come from the Learn2Reg challenge server; the official `submit_TransMorph.py` only writes displacement fields for submission, so local Dice/SDlogJ/HD95 have to be computed with `OASIS/evaluation.py` or our own code (see §7).
+(For reference: affine 0.386, VoxelMorph-1/2 0.729/0.732, nnFormer 0.747; full baseline table in the IXI page / paper.)
+
+**OASIS (Learn2Reg Task 03), 35 labels** — Dice, HD95, SDlogJ
+
+| Set | Model | Paper Table 5 (DSC / HD95 / SDlogJ) | Repo page (DSC / SDlogJ / HD95) |
+|---|---|---|---|
+| Validation | TransMorph | 0.858 ± 0.014 / 1.494 ± 0.288 / 0.118 ± 0.019 | 0.8575 ± 0.0145 / 0.1253 / 1.4594 |
+| Validation | TransMorph-Large | 0.862 ± 0.014 / 1.431 ± 0.282 / 0.128 ± 0.021 | 0.8623 ± 0.0144 / 0.1276 / 1.4315 |
+| Test | TransMorph | 0.816 / 1.692 / 0.124 | 0.8162 ± 0.1541 / 0.1242 ± 0.0136 / 1.6920 ± 1.7587 |
+| Test | TransMorph-Large | 0.820 / 1.656 / 0.124 | 0.8196 ± 0.1497 / 0.1244 ± 0.0148 / 1.6564 ± 1.7368 |
+
+Caveats for comparing with these numbers:
+- **Table 3's "inter-patient" column is the JHU dataset, which is not public** — it cannot be reproduced and is *not* OASIS. Do not use it as the OASIS reference.
+- OASIS validation numbers come from the Learn2Reg leaderboard and test numbers from the organizers (server-side evaluation). We can only reproduce them locally on whichever OASIS split has labels; the official `submit_TransMorph.py` only writes displacement fields, so Dice / SDlogJ / HD95 must be computed with `OASIS/evaluation.py` or our own code (see §7). State which split we use.
+- Per-structure Dice is **not** in the text tables: IXI per-structure Dice is in paper Figs. D.24 / D.25 and the authors' per-case CSVs in `IXI/Results/` (the 30 structures are listed in `IXI/Anatomical_Structures.md`); no per-structure OASIS table is provided, so we must compute it ourselves.
+- The paper's Table 6 (ablations, validation/test Dice 0.756 / 0.745 / 0.753 / 0.754 …) and the XCAT-to-CT results are out of scope (XCAT data is not part of this project).
+
+**Which split do we evaluate on?**
+- **IXI: Test only** (115 subjects, atlas = fixed). Paper and repo both report the test set, so the 58 validation subjects are not needed and no validation numbers are listed above. ⚠ `infer_TransMorph.py` ships with `test_dir = '.../Val/'` by default (the CSV gets a `_Val` suffix) — it **must be changed to `Test/`**, otherwise the numbers are not comparable to the paper. This looks like a leftover default rather than a protocol error: the script explicitly supports both folders, the IXI page tells users to set `Test/`, and the authors' `IXI/Results/TransMorph_ncc_1_diffusion_1.csv` has 115 case rows (= the test set, not the 58 validation subjects).
+- **OASIS: whichever split has labels in the provided `.pkl` files.** The official Learn2Reg validation/test scores are computed server-side, so they are only directly comparable if we submit our displacement fields to the challenge (Step 4 of the OASIS page; may need an account — to check). The authors' own `OASIS/Test/` folder (used as validation during training, contains segmentations) may be a different set from the leaderboard sets. Check the data first; until then keep both rows above as *reference only*, and in the report compare against the row that matches the split we actually used (or state that no exact match exists).
+
+### Task 4 angle: paper vs. repo differences (source-of-discrepancy checklist)
+
+The paper is frozen; the repo keeps changing. Concrete, checkable differences:
+1. **Label interpolation.** The IXI page says that since 09/07/2022 the inference scripts warp labels with bilinear/trilinear instead of nearest neighbour ("better Dice for nearly all methods"). Current `infer_TransMorph.py` warps each one-hot label channel with `'bilinear'` and takes the `argmax`. The paper's and repo's IXI TransMorph Dice differ by only 0.001 (0.754 vs 0.753), so interpolation alone is unlikely to explain that gap — but we can **measure its effect ourselves** by running the same inference with `'nearest'` vs `'bilinear'` (one argument of `utils.register_model`) and reporting the Dice difference. This is a cheap, real ablation. Whether the paper's numbers were produced before or after the change is not stated (not verified).
+2. **Repo page ≠ paper numbers** (§4 tables): TransMorph/Bayes swapped on IXI, different HD95/SDlogJ on OASIS validation. Possible causes: re-run/re-evaluated models, changed evaluation code, rounding, different checkpoint (`model_idx = -1` takes the last file in the folder, not necessarily "best" — check what is in the released folder).
+3. **Metric implementation.** IXI uses `utils.jacobian_determinant_vxm` and reports a *fraction* in the CSV (multiply by 100 for %); OASIS uses the central-difference `jacobian_determinant` in `OASIS/evaluation.py` (crops 2 voxels at each border). Different implementations → % |J| ≤ 0 / SDlogJ not strictly comparable across datasets.
+4. **Label handling.** IXI code uses 46 one-hot channels (`Seg_norm` remaps labels) while the paper evaluates 30 structures; OASIS uses 36 classes (35 + background). Verify how background and unused labels enter the mean Dice.
+5. **OASIS output format.** Challenge flows are downsampled ×0.5 and stored as float16 (`submit_TransMorph.py`), whereas Task 2/3/4 need full-resolution flows.
+6. **Training-loss description** (paper: MSE + diffusion for the brain inter-patient task; released OASIS code: NCC + Dice + diffusion) — see §7.3.
+7. **Software/hardware**: record our PyTorch/CUDA/GPU versions; the authors used PyTorch on TITAN RTX / RTX 3090.
+8. **Documentation quality** (needed for the Task 4 discussion): hard-coded `D:/DATA/...` paths, `Path_to_IXI_data` placeholders, hard-coded GPU index, default `Val/` folder, no script that evaluates OASIS locally, no environment/version file (`requirements.txt` has no versions).
 
 ## 5. References and links
 
@@ -157,7 +189,7 @@ OASIS/TransMorph/experiments/TransMorphLarge_ncc_1_dsc_1_diffusion_1/
 3. In `IXI/TransMorph/infer_TransMorph.py` set
    ```python
    atlas_dir = 'Path_to_IXI_data/atlas.pkl'
-   test_dir  = 'Path_to_IXI_data/Test/'
+   test_dir  = 'Path_to_IXI_data/Test/'    # the script defaults to Val/ -> change it
    ```
    and the GPU index at the bottom (`GPU_iden = 0`). Check `model_folder` matches the checkpoint folder.
 4. Run (from the model directory, because `experiments/` is a relative path):
@@ -178,7 +210,7 @@ OASIS/TransMorph/experiments/TransMorphLarge_ncc_1_dsc_1_diffusion_1/
    - It saves flows **downsampled by 0.5 (3×80×96×112, float16, `.npz`)** for the challenge format — for our own Dice/Jacobian evaluation and visualization compute the **full-resolution** flow (160×192×224) instead and say so in the report.
    - The `reg_model` is created with `'nearest'` interpolation but not used in this script; for warping labels in our evaluation choose interpolation explicitly and report it (the IXI page notes labels are warped with trilinear interpolation, not nearest).
    - It does not compute Dice/SDlogJ/HD95. Use `OASIS/evaluation.py` (adapt its hard-coded paths) or reimplement with `utils.py` + `surface_distance/`. Official test-set numbers are only available via the Learn2Reg server; we evaluate on whichever split has labels locally (state clearly which).
-5. The OASIS weights are named `ncc_1_dsc_1_diffusion_1`, i.e. trained with a **Dice (segmentation) loss in addition to NCC** — relevant to Task 1 ("unsupervised") and when comparing to IXI (NCC + diffusion only).
+5. The OASIS weights are named `ncc_1_dsc_1_diffusion_1`, and `OASIS/TransMorph/train_TransMorph.py` confirms the loss is **NCC + Dice loss (on the segmentations) + diffusion**, with 36 classes, trained on `OASIS/All/` and validated on `OASIS/Test/`. The paper, in contrast, states that the (JHU) inter-patient brain task used MSE + diffusion and that segmentations were used for XCAT-to-CT only. So the OASIS model is weakly supervised — relevant to Task 1 ("unsupervised") and a documentation inconsistency to mention in Task 4. IXI models use NCC + diffusion only.
 
 ### 7.4 Cross-dataset (Task 3) — things to check
 - Shapes: both pipelines use 160×192×224, so no resizing should be needed (verify by loading the data).
