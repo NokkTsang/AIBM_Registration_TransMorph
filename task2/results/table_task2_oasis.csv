@@ -1,0 +1,5 @@
+Model,Eval set,Source,Dice,HD95,SDlogJ,% |J|≤0
+TransMorph,L2R 2021 Task 03 validation,"Paper, Table 5 (L2R leaderboard)",0.858 ± 0.014,1.494 ± 0.288,0.118 ± 0.019,n/r
+TransMorph,L2R 2021 Task 03 validation,Repo README (TransMorph_on_OASIS.md),0.8575 ± 0.0145,1.4594,0.1253,n/r
+TransMorph,L2R 2021 Task 03 validation,Ours (19 pairs),0.8575 ± 0.0146,1.459 ± 0.334,0.1253 ± 0.0156,0.793 ± 0.141
+TransMorph,L2R 2021 Task 03 validation,"Ours, before registration (initial)",0.5718 ± 0.0531,–,–,–

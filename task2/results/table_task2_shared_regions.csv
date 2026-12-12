@@ -1,0 +1,17 @@
+,OASIS,IXI
+Brain-Stem,0.950 ± 0.012,0.852 ± 0.043
+Thalamus,0.943 ± 0.008,0.845 ± 0.028
+Cerebellum-Cortex,0.917 ± 0.023,0.811 ± 0.038
+Cerebral-White-Matter,0.899 ± 0.010,0.831 ± 0.014
+Cerebellum-White-Matter,0.908 ± 0.012,0.782 ± 0.035
+Putamen,0.925 ± 0.013,0.648 ± 0.085
+VentralDC,0.909 ± 0.011,0.826 ± 0.024
+Pallidum,0.924 ± 0.017,0.671 ± 0.058
+Caudate,0.925 ± 0.009,0.795 ± 0.057
+Lateral-Ventricle,0.931 ± 0.026,0.847 ± 0.060
+Hippocampus,0.893 ± 0.020,0.816 ± 0.025
+3rd-Ventricle,0.913 ± 0.027,0.768 ± 0.071
+4th-Ventricle,0.874 ± 0.030,0.756 ± 0.072
+Amygdala,0.899 ± 0.027,0.794 ± 0.035
+Cerebral-Cortex,0.794 ± 0.020,0.699 ± 0.032
+choroid-plexus,0.671 ± 0.035,0.373 ± 0.094

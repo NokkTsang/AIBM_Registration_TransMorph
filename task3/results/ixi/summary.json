@@ -1,0 +1,44 @@
+{
+  "dice_common16": {
+    "mean": 0.7570571658553774,
+    "std": 0.030330823626324863
+  },
+  "dice_common16_before": {
+    "mean": 0.4026362680807564,
+    "std": 0.035473314428945545
+  },
+  "nonpos_jac_pct": {
+    "mean": 1.5021095670775104,
+    "std": 0.3430624286817203
+  },
+  "sdlogj_l2r_fullres": {
+    "mean": 0.12638386211825223,
+    "std": 0.014024953166589603
+  },
+  "mean_abs_disp_vox": {
+    "mean": 3.6379541459290876,
+    "std": 0.09736439093173244
+  },
+  "dice_official": {
+    "mean": 0.7526765079566612,
+    "std": 0.030618691913543248
+  },
+  "dice_official_before": {
+    "mean": 0.3858096908116111,
+    "std": 0.035547183070766555
+  },
+  "dice_official_paper_convention": {
+    "mean": 0.7526765079566611,
+    "std": 0.12573264666774595
+  },
+  "run_info": {
+    "dataset": "ixi",
+    "model_code": "ixi",
+    "config": "TransMorph",
+    "weights": "TransMorph_Validation_dsc0.744.pth.tar",
+    "n_cases": 115,
+    "device": "cuda",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5080"
+  }
+}

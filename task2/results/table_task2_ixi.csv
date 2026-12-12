@@ -1,0 +1,7 @@
+Model,Eval set,Source,Dice,Dice (std across subjects),% |J|≤0
+TransMorph,"IXI test, atlas-to-patient","Paper, Table 3",0.754 ± 0.124,n/r,1.579 ± 0.328
+TransMorph,"IXI test, atlas-to-patient",Repo README (TransMorph_on_IXI.md),0.753 ± 0.123,n/r,1.579 ± 0.328
+TransMorph,"IXI test, atlas-to-patient",Authors' result CSV in repo (115 subj.),0.753 ± 0.126,0.753 ± 0.031,1.502 ± 0.342
+TransMorph,"IXI test, atlas-to-patient",Ours (115 subj.),0.753 ± 0.126,0.753 ± 0.031,1.502 ± 0.342
+TransMorph,"IXI test, atlas-to-patient","Paper, Table 3, Affine",0.386 ± 0.195,n/r,–
+TransMorph,"IXI test, atlas-to-patient","Ours, before registration (affine input)",–,0.386 ± 0.036,–

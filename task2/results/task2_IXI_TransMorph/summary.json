@@ -1,0 +1,44 @@
+{
+  "dice_common16": {
+    "mean": 0.7570596123236907,
+    "std": 0.030329909832453587
+  },
+  "dice_common16_before": {
+    "mean": 0.4026362680807564,
+    "std": 0.03547331442894555
+  },
+  "nonpos_jac_pct": {
+    "mean": 1.5019973533740942,
+    "std": 0.3430293695094697
+  },
+  "sdlogj_l2r_fullres": {
+    "mean": 0.12639097934710988,
+    "std": 0.014031284766249855
+  },
+  "mean_abs_disp_vox": {
+    "mean": 3.6380211622818655,
+    "std": 0.09737535846849478
+  },
+  "dice_official": {
+    "mean": 0.7526817654162696,
+    "std": 0.030618962525290696
+  },
+  "dice_official_before": {
+    "mean": 0.3858096908116111,
+    "std": 0.035547183070766555
+  },
+  "dice_official_paper_convention": {
+    "mean": 0.7526817654162697,
+    "std": 0.1257249413659758
+  },
+  "run_info": {
+    "dataset": "ixi",
+    "model_code": "ixi",
+    "config": "TransMorph",
+    "weights": "TransMorph_Validation_dsc0.744.pth.tar",
+    "n_cases": 115,
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "gpu": "Tesla T4"
+  }
+}

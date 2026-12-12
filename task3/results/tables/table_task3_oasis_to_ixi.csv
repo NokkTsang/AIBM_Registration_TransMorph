@@ -1,0 +1,4 @@
+﻿Model,Evaluation set,Setting,n,Dice (mean ± std over subjects),Dice (std pooled over structures x subjects),% |J|<=0,SDlogJ (L2R formula)
+TransMorph (IXI weights),"IXI test, atlas-to-patient",in-dataset (Task 2),115,0.753 ± 0.031,0.753 ± 0.126,1.502 ± 0.343,0.1264 ± 0.0140
+TransMorph (OASIS weights),"IXI test, atlas-to-patient",cross-dataset,115,0.682 ± 0.044,0.682 ± 0.132,1.463 ± 0.222,0.1351 ± 0.0123
+no registration (affine input),"IXI test, atlas-to-patient",initial,115,0.386 ± 0.036,,,

@@ -1,0 +1,4 @@
+﻿Model,Evaluation set,Setting,n,Dice (35 labels),HD95 (voxels),SDlogJ (official),% |J|<=0
+TransMorph (OASIS weights),L2R 2021 Task 03 validation pairs,in-dataset (Task 2),19,0.858 ± 0.015,1.459 ± 0.334,0.1253 ± 0.0156,0.793 ± 0.141
+TransMorph (IXI weights),L2R 2021 Task 03 validation pairs,cross-dataset,19,0.763 ± 0.033,2.401 ± 0.573,0.1227 ± 0.0140,1.144 ± 0.226
+no registration,L2R 2021 Task 03 validation pairs,initial,19,0.572 ± 0.053,,,

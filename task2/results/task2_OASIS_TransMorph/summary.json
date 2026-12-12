@@ -1,0 +1,48 @@
+{
+  "dice_common16": {
+    "mean": 0.8922701656612446,
+    "std": 0.011811123580082438
+  },
+  "dice_common16_before": {
+    "mean": 0.6299868396235095,
+    "std": 0.04897804183332171
+  },
+  "nonpos_jac_pct": {
+    "mean": 0.7931350287339443,
+    "std": 0.14073715313273533
+  },
+  "sdlogj_l2r_fullres": {
+    "mean": 0.12244393555352313,
+    "std": 0.013409945158006899
+  },
+  "mean_abs_disp_vox": {
+    "mean": 1.4761299647782977,
+    "std": 0.11113758383118819
+  },
+  "dice_official": {
+    "mean": 0.857535292053961,
+    "std": 0.014568928900148865
+  },
+  "dice_official_before": {
+    "mean": 0.571846128130212,
+    "std": 0.05307384611680038
+  },
+  "sdlogj_official": {
+    "mean": 0.1252719422462254,
+    "std": 0.015594896847728947
+  },
+  "hd95_official": {
+    "mean": 1.4594028404163708,
+    "std": 0.3342088455012698
+  },
+  "run_info": {
+    "dataset": "oasis",
+    "model_code": "oasis",
+    "config": "TransMorph",
+    "weights": "TransMorph_Validation_dsc0.857.pth.tar",
+    "n_cases": 19,
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "gpu": "Tesla T4"
+  }
+}
